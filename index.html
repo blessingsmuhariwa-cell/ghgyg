@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>For My Beautiful Wife 💍</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root { 
+            --reze-pink: #ff00cc; 
+            --indie-blue: #00d4ff;
+            --liquid-glass: rgba(255, 255, 255, 0.08); 
+        }
+        
+        body, html { 
+            margin: 0; padding: 0; background: #000; color: white; 
+            font-family: 'Montserrat', sans-serif; scroll-behavior: smooth; 
+            scroll-snap-type: y mandatory; height: 100vh;
+            overflow-x: hidden; -webkit-overflow-scrolling: touch;
+        }
+
+        #spotify-lyrics {
+            position: fixed; top: 30px; left: 0; width: 100%;
+            height: 140px; text-align: center; z-index: 1000; 
+            display: none; padding: 0 20px; box-sizing: border-box;
+            pointer-events: none;
+        }
+        .lyric-line {
+            font-size: 0.8rem; font-weight: 600; letter-spacing: 0.5px;
+            color: rgba(255, 255, 255, 0.1); transition: all 0.3s ease-out;
+            margin: 4px 0; text-transform: lowercase; min-height: 1.4rem;
+        }
+        .lyric-line.active {
+            color: #fff; font-size: 0.95rem; opacity: 1;
+            text-shadow: 0 0 15px var(--indie-blue);
+        }
+
+        .fixed-bg { position: fixed; inset: 0; z-index: -2; background: #000; }
+        .indie-moon {
+            position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            width: 150vw; height: 150vh; z-index: -1;
+            background: radial-gradient(circle at 50% 50%, rgba(0, 212, 255, 0.2) 0%, rgba(20, 5, 25, 1) 70%, #000 100%);
+        }
+
+        #main-container { display: none; }
+        .section { height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 0 25px; box-sizing: border-box; scroll-snap-align: start; scroll-snap-stop: always; }
+        .glass-card { 
+            background: var(--liquid-glass); backdrop-filter: blur(25px); -webkit-backdrop-filter: blur(25px); 
+            border: 1px solid rgba(255, 255, 255, 0.15); padding: 35px; border-radius: 30px; 
+            max-width: 500px; width: 85%; text-align: center; opacity: 0; transform: translateY(40px);
+            transition: all 1s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+        .section.visible .glass-card { opacity: 1; transform: translateY(0); }
+
+        .highlight-name { color: var(--reze-pink); font-weight: 600; }
+        .chapter-title { font-family: 'Pinyon Script', cursive; font-size: 3.2rem; color: var(--reze-pink); margin: 0; }
+        .letter-text { font-size: 1.05rem; line-height: 1.7; color: rgba(255,255,255,0.9); }
+        #timer { color: var(--indie-blue); font-weight: bold; margin: 15px 0; font-size: 1.2rem; }
+
+        #envelope-overlay { position: fixed; inset: 0; background: #000; display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 5000; cursor: pointer; }
+        .envelope { width: 120px; height: 80px; background: #ff4d94; border-radius: 0 0 10px 10px; box-shadow: 0 0 30px var(--reze-pink); position: relative; }
+        .envelope::before { content: ""; position: absolute; top: 0; border-top: 50px solid #ff80b3; border-left: 60px solid transparent; border-right: 60px solid transparent; }
+        #loading-text { color: white; margin-top: 20px; font-size: 0.7rem; letter-spacing: 3px; display: none; }
+    </style>
+</head>
+<body>
+
+    <audio id="bg-music" playsinline><source src="song.mp3" type="audio/mpeg"></audio>
+
+    <div id="envelope-overlay" onclick="handleUnlock()">
+        <div class="envelope"><div style="text-align:center; padding-top:35px; font-size:20px;">❤️</div></div>
+        <p id="tap-text" style="color:white; margin-top:20px; font-size:0.75rem; letter-spacing:4px;">OPEN LETTER</p>
+        <p id="loading-text">PREPARING YOUR SYMPHONY...</p>
+    </div>
+
+    <div id="spotify-lyrics">
+        <div id="ly-prev" class="lyric-line"></div>
+        <div id="ly-curr" class="lyric-line active">...</div>
+        <div id="ly-next" class="lyric-line"></div>
+    </div>
+
+    <div class="fixed-bg"></div>
+    <div class="indie-moon"></div>
+
+    <div id="main-container">
+        <div class="section">
+            <div class="glass-card">
+                <h1 class="chapter-title">To My Queen...</h1>
+                <div id="timer">00d : 00h : 00m : 00s</div>
+                <p style="opacity:0.6; font-size:0.8rem; color: var(--indie-blue);">swipe up slowly baby...</p>
+            </div>
+        </div>
+        
+        <div class="section">
+            <div class="glass-card">
+                <p class="letter-text">
+                    my dearest <span class="highlight-name">Mrs M</span> 🥺❤️💍<br><br>
+                    from the moment I noticed you, I had no idea I was looking at the woman who would change my life forever. what started as simple msgs between two people who had chemistry became the safest place my heart has ever known🥺🫶🏼
+                </p>
+            </div>
+        </div>
+        
+        <div class="section">
+            <div class="glass-card">
+                <p class="letter-text">
+                    since the day we made it official on <span class="highlight-name">3 November 2024</span>, you have been more than just my girlfriend, you became my peace, my best friend, my home and the love I once prayed for.♡<br><br>
+                    we have crossed distance, faced ups and downs, and created memories that still replay in my mind like my favorite movie.
+                </p>
+            </div>
+        </div>
+        
+        <div class="section">
+            <div class="glass-card">
+                <p class="letter-text">
+                    every single second with you is a chapter I would relive an <span class="highlight-name">infinity</span> times😭❤️🦋<br><br>
+                    you have seen me at my strongest and at my most vulnerable. your patience, your sacrifices and the way you continue to choose me remind me every day how blessed I am to call you mine🥺❤️😭
+                </p>
+            </div>
+        </div>
+        
+        <div class="section">
+            <div class="glass-card">
+                <p class="letter-text">
+                    on this Valentine's day I celebrate you. The woman who walked into my life and made it brighter and more meaningful 🌻<br><br>
+                    I promise to keep choosing you, to keep growing with you and to keep building the beautiful story that is only just beginning.
+                </p>
+                <h2 style="font-family:'Pinyon Script'; color:var(--reze-pink); font-size:2.5rem; margin:10px 0;">Happy Valentine's Day!</h2>
+                <p style="opacity:0.6; font-size:0.7rem; letter-spacing:3px; font-weight:bold;">MR & MRS MUHARIWA</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const audio = document.getElementById('bg-music');
+        
+        const lyricsData = [
+            { time: 0.1, text: "come rewind oh" },
+            { time: 2.5, text: "girl i get the money way fit make you mind oh" },
+            { time: 5.8, text: "give you loving every night fit make you mad oh" },
+            { time: 8.5, text: "na only you give me love wey make me nice oh" },
+            { time: 13.5, text: "i fit make you mind oh" },
+            { time: 15.5, text: "girl i love you plus i never make you mad oh" },
+            { time: 18.5, text: "if i let you smoke is you gon' lose my lighter?" },
+            { time: 21.0, text: "if you paranoid then i'ma spin a night oh" },
+            { time: 23.5, text: "you can get that loving every day" },
+            { time: 26.5, text: "diamond dancing with my money i go pay" },
+            { time: 29.5, text: "for your love i go pay ah" },
+            { time: 31.8, text: "e dey make me madly chase oh" },
+            { time: 34.5, text: "ah i fit do for you every day" },
+            { time: 37.0, text: "when you call from the back on replay" },
+            { time: 39.5, text: "for your love i go pay ah" },
+            { time: 42.0, text: "for your love i go play ah way" },
+            { time: 45.0, text: "make i cycle, make i traffic cycle" },
+            { time: 48.0, text: "baby every night i go check your cycle" },
+            { time: 51.0, text: "everything you do don dey make me mad oh" },
+            { time: 54.0, text: "make you sing sing to the microphone" },
+            { time: 57.0, text: "you are that looking in your eyes oh" },
+            { time: 60.0, text: "show you many things you can utilize oh" },
+            { time: 63.0, text: "if i say i love you then i tell you like so" },
+            { time: 66.0, text: "show you everything when i get in my zone" },
+            { time: 70.0, text: "you can get that loving every day..." },
+            { time: 110.0, text: "i'm with you till the end" },
+            { time: 115.0, text: "happy valentine's day, my queen" }
+        ];
+
+        function handleUnlock() {
+            document.getElementById('tap-text').style.display = 'none';
+            document.getElementById('loading-text').style.display = 'block';
+            audio.load();
+
+            setTimeout(() => {
+                document.getElementById('envelope-overlay').style.display = 'none';
+                document.getElementById('main-container').style.display = 'block';
+                document.getElementById('spotify-lyrics').style.display = 'block';
+                
+                audio.play().then(() => {
+                    startTimer();
+                    initObserver();
+                    requestAnimationFrame(syncLyrics);
+                });
+            }, 5000);
+        }
+
+        function syncLyrics() {
+            const time = audio.currentTime;
+            let index = lyricsData.findIndex((l, i) => {
+                return time >= l.time && (i === lyricsData.length - 1 || time < lyricsData[i+1].time);
+            });
+
+            if (index !== -1) {
+                const prev = document.getElementById('ly-prev');
+                const curr = document.getElementById('ly-curr');
+                const next = document.getElementById('ly-next');
+
+                if (curr.innerText !== lyricsData[index].text) {
+                    prev.innerText = index > 0 ? lyricsData[index-1].text : "";
+                    curr.innerText = lyricsData[index].text;
+                    next.innerText = index < lyricsData.length - 1 ? lyricsData[index+1].text : "";
+                }
+            }
+            requestAnimationFrame(syncLyrics);
+        }
+
+        function initObserver() {
+            const obs = new IntersectionObserver((es) => {
+                es.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+            }, { threshold: 0.2 });
+            document.querySelectorAll('.section').forEach(s => obs.observe(s));
+        }
+
+        function startTimer() {
+            const start = new Date("November 3, 2024 00:00:00").getTime();
+            setInterval(() => {
+                const diff = new Date().getTime() - start;
+                const d = Math.floor(diff / 86400000);
+                const h = Math.floor((diff % 86400000) / 3600000);
+                const min = Math.floor((diff % 3600000) / 60000);
+                const s = Math.floor((diff % 60000) / 1000);
+                document.getElementById('timer').innerHTML = d + "d : " + h + "h : " + min + "m : " + s + "s";
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
